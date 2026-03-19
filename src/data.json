@@ -1,0 +1,272 @@
+[
+  {
+    "id": 1, "category": "Salty", "craving": "Potato Chips",
+    "swap": "Air-popped Popcorn",
+    "swap_explanation": "Air-popped popcorn gives you the same satisfying crunch as chips but with 90% less fat and only 31 calories per cup — you can eat three times as much for the same calorie cost.",
+    "protein_boost": "Roasted Chickpeas",
+    "boost_explanation": "Enjoy a 30g handful for 7g of plant-based protein and a satisfying crunch. High in fibre and manganese, they keep hunger at bay long after the bag is finished.",
+    "protein_grams": 7,
+    "why": "Chickpeas satisfy the crunch with way more fiber and protein."
+  },
+  {
+    "id": 2, "category": "Sweet", "craving": "Milk Chocolate",
+    "swap": "70% Dark Chocolate",
+    "swap_explanation": "Dark chocolate has far less sugar than milk chocolate and delivers real cocoa antioxidants that support heart health — you get a richer, more satisfying flavour with every square.",
+    "protein_boost": "Chocolate Protein Pudding",
+    "boost_explanation": "One 150g pot delivers 20g of protein while satisfying a full-on chocolate craving. Made with whey or casein, it sets in your fridge overnight and tastes genuinely indulgent.",
+    "protein_grams": 20,
+    "why": "Pudding satisfies the sweet tooth while hitting your daily goal."
+  },
+  {
+    "id": 3, "category": "Crunchy", "craving": "Pepperoni Pizza",
+    "swap": "Cauliflower Crust Pizza",
+    "swap_explanation": "Swapping the dough for cauliflower cuts refined carbs dramatically, letting you enjoy all the toppings and flavour with a fraction of the blood-sugar spike.",
+    "protein_boost": "Grilled Chicken Flatbread",
+    "boost_explanation": "A 200g grilled chicken flatbread provides 25g of complete lean protein — the gold standard for muscle support. Grilling keeps it juicy while eliminating the saturated fat of deep-frying.",
+    "protein_grams": 25,
+    "why": "Flatbread keeps the flavor but doubles the lean protein."
+  },
+  {
+    "id": 4, "category": "Sweet", "craving": "Ice Cream",
+    "swap": "Frozen Grapes",
+    "swap_explanation": "Frozen grapes deliver the same cold, sweet satisfaction as ice cream but are 100% fruit — no added sugar, no cream, just natural sweetness at a fraction of the calories.",
+    "protein_boost": "Greek Yogurt with Berries",
+    "boost_explanation": "150g of full-fat Greek yogurt with a handful of berries delivers 15g of slow-digesting casein protein. The berries add antioxidants and natural sweetness with zero added sugar.",
+    "protein_grams": 15,
+    "why": "Greek yogurt is creamy and packed with slow-digesting protein."
+  },
+  {
+    "id": 5, "category": "Salty", "craving": "French Fries",
+    "swap": "Baked Sweet Potato Wedges",
+    "swap_explanation": "Sweet potato wedges are roasted, not fried, cutting the fat by over 70% while adding beta-carotene and fibre that fries simply don't have.",
+    "protein_boost": "Air-fried Tofu Cubes",
+    "boost_explanation": "85g of air-fried extra-firm tofu delivers 10g of complete plant protein in a crispy package. It absorbs any seasoning you add, making it endlessly versatile as a side or snack.",
+    "protein_grams": 10,
+    "why": "Tofu gives you that salty-crispy hit with zero saturated fat."
+  },
+  {
+    "id": 6, "category": "Late Night", "craving": "Cereal with Milk",
+    "swap": "Chia Pudding",
+    "swap_explanation": "Chia pudding has a similar creamy texture to cereal but swaps out refined sugar for slow-digesting fibre, keeping your energy steady and stopping late-night hunger spikes.",
+    "protein_boost": "Greek Yogurt with Granola",
+    "boost_explanation": "175g of Greek yogurt topped with 30g of granola provides 18g of protein. The combination of casein and complex carbs makes it one of the best late-night choices for muscle recovery during sleep.",
+    "protein_grams": 18,
+    "why": "Chia provides healthy fats for sleep, while the yogurt boost adds a massive protein hit."
+  },
+  {
+    "id": 7, "category": "Salty", "craving": "Movie Popcorn",
+    "swap": "Rice Cakes with Sea Salt",
+    "swap_explanation": "Movie popcorn is coated in butter and salt, packing up to 400 calories a bag. Rice cakes give you the same salty, light crunch at just 35 calories each.",
+    "protein_boost": "Edamame with Salt",
+    "boost_explanation": "150g of shelled edamame delivers 11g of complete plant protein containing all essential amino acids — rare for a plant source. Pop them from frozen and they're ready in under 3 minutes.",
+    "protein_grams": 11,
+    "why": "Edamame is a 'complete' protein source and very fun to snack on."
+  },
+  {
+    "id": 8, "category": "Sweet", "craving": "Gummy Bears",
+    "swap": "Dried Mango Strips",
+    "swap_explanation": "Dried mango replaces artificial colours and corn syrup with real fruit sugars, plus vitamins A and C you'd never get from gummy sweets — and it still hits that chewy sweetness.",
+    "protein_boost": "Beef Jerky (Teriyaki)",
+    "boost_explanation": "A 30g portion of teriyaki beef jerky delivers 10g of protein with minimal fat and no refrigeration needed. The chewy texture satisfies the same urge gummy bears never really could.",
+    "protein_grams": 10,
+    "why": "Jerky gives you that 'chewy' texture but with pure protein."
+  },
+  {
+    "id": 9, "category": "Crunchy", "craving": "Fried Chicken",
+    "swap": "Baked Cornflake Chicken",
+    "swap_explanation": "Baking the chicken in cornflakes recreates that iconic golden crunch without the deep-fried oil, saving over 150 calories per serving and cutting saturated fat in half.",
+    "protein_boost": "Grilled Chicken Skewers",
+    "boost_explanation": "Two 100g chicken skewers provide 30g of pure lean protein with almost zero carbs. Grilling locks in flavour while removing the calorie-dense batter that makes fried chicken a poor nutritional trade-off.",
+    "protein_grams": 30,
+    "why": "Skewers remove the heavy breading and focus on lean muscle fuel."
+  },
+  {
+    "id": 10, "category": "Late Night", "craving": "Instant Noodles",
+    "swap": "Zucchini Noodles",
+    "swap_explanation": "Zucchini noodles replace 380 calories of processed wheat and 1,000mg of sodium with just 20 calories of fresh vegetables — same noodle shape, completely different nutritional profile.",
+    "protein_boost": "Bone Broth with Egg",
+    "boost_explanation": "250ml of bone broth with one poached egg provides 15g of collagen-rich protein. Collagen supports gut lining and joint health, making this one of the most therapeutic late-night options available.",
+    "protein_grams": 15,
+    "why": "Bone broth is soothing for sleep and very high in collagen protein."
+  },
+  {
+    "id": 11, "category": "0 Prep Snacks", "craving": "Hungry Now",
+    "swap": "Apple Slices",
+    "swap_explanation": "Apple slices require zero prep and deliver natural fibre that slows sugar absorption, keeping you fuller for longer than any processed snack from a packet.",
+    "protein_boost": "String Cheese Stick",
+    "boost_explanation": "One stick (28g) delivers 7g of calcium-rich protein with zero prep. The slow act of peeling it extends how long the snack feels, helping to satisfy the urge to 'eat something' right now.",
+    "protein_grams": 7,
+    "why": "Zero prep, high calcium, and keeps you full until dinner."
+  },
+  {
+    "id": 12, "category": "0 Prep Snacks", "craving": "Hungry Now",
+    "swap": "Banana",
+    "swap_explanation": "A banana is perfectly portioned, naturally sweet, and packed with potassium and B6 that support energy metabolism — a complete snack with zero packaging needed.",
+    "protein_boost": "Handful of Almonds",
+    "boost_explanation": "A 30g handful (roughly 23 almonds) provides 6g of protein alongside heart-healthy monounsaturated fats. They're one of the most calorie-efficient, portable protein sources you can carry.",
+    "protein_grams": 6,
+    "why": "Almonds add healthy fats and protein to a quick fruit snack."
+  },
+  {
+    "id": 13, "category": "5-Min Small Meals", "craving": "Quick Lunch",
+    "swap": "Garden Salad",
+    "swap_explanation": "A garden salad takes under two minutes to assemble and delivers hydration, fibre, and micronutrients that no processed quick lunch can match.",
+    "protein_boost": "Tuna & Crackers",
+    "boost_explanation": "One 80g tin of tuna on 5–6 whole grain crackers delivers 20g of complete protein in under 2 minutes of prep. Tinned tuna is among the cheapest per-gram protein sources you can buy.",
+    "protein_grams": 20,
+    "why": "Tuna is the ultimate 5-minute protein king for beginners."
+  },
+  {
+    "id": 14, "category": "5-Min Small Meals", "craving": "Quick Breakfast",
+    "swap": "Yogurt with Granola",
+    "swap_explanation": "Yogurt with granola replaces a sugary cereal bowl with live cultures that support gut health and slow-release oat energy that keeps you fuelled until lunch.",
+    "protein_boost": "2 Hard Boiled Eggs",
+    "boost_explanation": "Two eggs (roughly 100g total) provide 12g of the most bioavailable protein available. Boil a batch at the start of the week and a high-protein breakfast is ready in seconds all week long.",
+    "protein_grams": 12,
+    "why": "Eggs are the most bioavailable protein source and beat sugary granola for satiety."
+  },
+  {
+    "id": 15, "category": "High-Protein Drinks", "craving": "Thirsty",
+    "swap": "Fruit Juice",
+    "swap_explanation": "Even 100% fruit juice is essentially liquid sugar — a glass can pack 25g of sugar with no fibre. Whole fruit or water-based drinks give you hydration without the hidden calorie load.",
+    "protein_boost": "Whey Protein Shake",
+    "boost_explanation": "One 30g scoop in 250ml of water delivers 25g of fast-absorbing protein in under 60 seconds of prep. Whey digests rapidly, making it the ideal top-up after any meal or snack swap.",
+    "protein_grams": 25,
+    "why": "Shakes are the fastest way to 'rescue' your protein goal."
+  },
+  {
+    "id": 16, "category": "High-Protein Drinks", "craving": "Latte",
+    "swap": "Latte with Oat Milk",
+    "swap_explanation": "Oat milk froths beautifully and cuts the saturated fat of full-fat dairy, saving around 40 calories while keeping the creamy coffeehouse flavour you're after.",
+    "protein_boost": "Protein Iced Latte",
+    "boost_explanation": "One 30g scoop of vanilla protein blended with a double espresso over ice delivers 15g of protein and a real caffeine hit — replacing a 400-calorie café drink for under 150 calories.",
+    "protein_grams": 15,
+    "why": "Mixing espresso with a vanilla protein shake gives you the caffeine hit with a huge protein win."
+  },
+  {
+    "id": 17, "category": "Salty", "craving": "Pretzels",
+    "swap": "Whole Wheat Crackers",
+    "swap_explanation": "Whole wheat crackers swap refined white flour for whole grains, adding fibre that slows digestion and keeps you from reaching for the next handful 15 minutes later.",
+    "protein_boost": "Lupini Beans",
+    "boost_explanation": "A 100g portion delivers 10g of protein with virtually zero net carbs — one of the highest protein-to-carb ratios of any legume. They arrive pre-packed in brine and need absolutely no cooking.",
+    "protein_grams": 10,
+    "why": "Lupini beans are the new super-snack: zero carb, high protein."
+  },
+  {
+    "id": 18, "category": "Sweet", "craving": "Donut",
+    "swap": "Rice Cake with Nut Butter",
+    "swap_explanation": "A rice cake with nut butter hits the same sweet-and-satisfying note a donut does, replacing deep-fried dough with healthy fats and slow-release carbs that won't spike your blood sugar.",
+    "protein_boost": "Protein Pancake",
+    "boost_explanation": "One pancake from a 40g mix serving provides 18g of protein using the exact same batter-and-flip method as regular pancakes. The taste and texture are nearly indistinguishable from the original.",
+    "protein_grams": 18,
+    "why": "Pancake mixes now come with added protein to keep you satisfied."
+  },
+  {
+    "id": 19, "category": "Crunchy", "craving": "Nachos",
+    "swap": "Bell Pepper Nachos",
+    "swap_explanation": "Bell peppers naturally cup toppings just like tortilla chips but slash the calorie count by 80%. You get all the salsa, cheese, and guac with none of the deep-fried corn.",
+    "protein_boost": "Ground Turkey Taco Bowl",
+    "boost_explanation": "150g of cooked ground turkey delivers 22g of lean protein with far less saturated fat than beef. Seasoned with taco spices, it becomes the most satisfying part of the whole bowl.",
+    "protein_grams": 22,
+    "why": "Turkey is leaner than beef but satisfies that taco craving."
+  },
+  {
+    "id": 20, "category": "0 Prep Snacks", "craving": "Quick Bite",
+    "swap": "Cucumber Slices",
+    "swap_explanation": "Cucumbers are 96% water, making them one of the most hydrating snacks available. Crunchy, refreshing, and virtually calorie-free — just slice and go.",
+    "protein_boost": "Hummus & Carrot Sticks",
+    "boost_explanation": "4 tablespoons of hummus (60g) with 3 medium carrot sticks provides 5g of plant-based protein from chickpeas. The combined fibre makes this one of the most filling low-calorie snack combinations.",
+    "protein_grams": 5,
+    "why": "Hummus adds plant-based protein and healthy fiber."
+  },
+  {
+    "id": 21, "category": "5-Min Small Meals", "craving": "Busy Dinner",
+    "swap": "Pasta with Butter",
+    "swap_explanation": "Red lentil pasta looks and cooks identically to regular pasta but has three times the protein and far more fibre — one of the easiest high-impact ingredient swaps you can make.",
+    "protein_boost": "Red Lentil Pasta",
+    "boost_explanation": "85g dry weight of red lentil pasta delivers 15g of protein per serving — triple what regular pasta provides. It cooks in 7 minutes and the texture is almost indistinguishable from wheat pasta.",
+    "protein_grams": 15,
+    "why": "Lentil pasta looks like regular pasta but has 3x the protein."
+  },
+  {
+    "id": 22, "category": "High-Protein Drinks", "craving": "Soda",
+    "swap": "Cola Zero",
+    "swap_explanation": "Cola Zero delivers the identical caramel fizz and caffeine hit as regular cola with zero sugar and zero calories — a straight like-for-like swap with no taste compromise.",
+    "protein_boost": "Clear Whey Protein Drink",
+    "boost_explanation": "A 500ml clear whey drink delivers 20g of protein with a light, fruity taste that looks exactly like flavoured water. It's the ideal choice when you want protein without the heaviness of a traditional shake.",
+    "protein_grams": 20,
+    "why": "Cola Zero kills the sugar craving, but the Clear Whey drink kills the craving AND hits your macros."
+  },
+  {
+    "id": 23, "category": "Late Night", "craving": "Cookies",
+    "swap": "Apple with Peanut Butter",
+    "swap_explanation": "Apple slices with peanut butter hit the sweet-and-rich combination that cookies aim for, but the natural fibre and healthy fat mean you stay genuinely full rather than craving more in 20 minutes.",
+    "protein_boost": "Greek Yogurt with PB",
+    "boost_explanation": "150g of Greek yogurt with one tablespoon of natural peanut butter provides 16g of protein. The fat from the PB slows digestion, making this one of the most effective late-night hunger stops.",
+    "protein_grams": 16,
+    "why": "The protein + healthy fat combo stops late-night hunger."
+  },
+  {
+    "id": 24, "category": "Crunchy", "craving": "Onion Rings",
+    "swap": "Baked Kale Chips",
+    "swap_explanation": "Baked kale chips are crispy, salty, and savoury — ticking every sensory box onion rings do — but deliver vitamin K, antioxidants, and roughly a fifth of the calories.",
+    "protein_boost": "Crispy Air-fried Chickpeas",
+    "boost_explanation": "A 50g portion delivers 6g of plant-based protein with the crunch of onion rings at a fraction of the calories. Toss in paprika and sea salt before air-frying at 200°C for 15 minutes.",
+    "protein_grams": 6,
+    "why": "Fiber + crunch + protein without the heavy oil."
+  },
+  {
+    "id": 25, "category": "0 Prep Snacks", "craving": "Hungry",
+    "swap": "Mixed Berries",
+    "swap_explanation": "Mixed berries are loaded with antioxidants and have a naturally low glycaemic index, meaning the sweetness arrives without the blood-sugar crash that follows processed snacks.",
+    "protein_boost": "Low-fat Skyr",
+    "boost_explanation": "A 150g pot of Icelandic skyr delivers 17g of protein — more than most Greek yogurts — with a thick, creamy texture that feels substantial enough to be a proper snack in its own right.",
+    "protein_grams": 17,
+    "why": "Skyr is even thicker and higher in protein than Greek yogurt."
+  },
+  {
+    "id": 26, "category": "5-Min Small Meals", "craving": "Snack Meal",
+    "swap": "Veggie Wrap",
+    "swap_explanation": "A veggie wrap packs a full meal's worth of fibre and colour into five minutes of prep, replacing the empty carbs of pasta-with-butter with real vegetable nutrition.",
+    "protein_boost": "Smoked Salmon & Cream Cheese",
+    "boost_explanation": "60g of smoked salmon with 30g of light cream cheese delivers 18g of premium protein alongside omega-3 fatty acids that actively reduce inflammation and support brain function.",
+    "protein_grams": 18,
+    "why": "Salmon is rich in Omega-3s and premium protein."
+  },
+  {
+    "id": 27, "category": "High-Protein Drinks", "craving": "Milkshake",
+    "swap": "Fruit Smoothie",
+    "swap_explanation": "A fruit smoothie blends whole fruit, retaining the fibre that a milkshake's ice cream and syrup completely lack — you get the thick, sweet drink experience with half the calories.",
+    "protein_boost": "Casein Night Shake",
+    "boost_explanation": "One 35g scoop in 300ml of milk provides 24g of protein that releases amino acids over 7–8 hours. Casein is the single best protein to consume immediately before sleep for overnight muscle recovery.",
+    "protein_grams": 24,
+    "why": "Casein thickens like a milkshake and digests slowly."
+  },
+  {
+    "id": 28, "category": "Sweet", "craving": "Pancakes",
+    "swap": "Healthy Banana Pancakes",
+    "swap_explanation": "Banana pancakes use ripe banana as both sweetener and binder, eliminating refined flour and added sugar while keeping the fluffy, golden stack you're craving.",
+    "protein_boost": "Ricotta Pancakes",
+    "boost_explanation": "Pancakes made with 125g of ricotta deliver 22g of protein using the same batter-and-flip method. Unlike protein powder, ricotta adds natural moisture and richness without any artificial taste.",
+    "protein_grams": 22,
+    "why": "Ricotta adds a fluffy texture and a massive protein hit without the heavy flour."
+  },
+  {
+    "id": 29, "category": "Salty", "craving": "Cheese Crackers",
+    "swap": "Plain Popcorn",
+    "swap_explanation": "Plain popcorn is a whole grain that cheese crackers can't compete with — three cups for under 100 calories versus a small handful of crackers for the same count, with far less sodium.",
+    "protein_boost": "Baked Cheese Crisps",
+    "boost_explanation": "A 30g portion delivers 12g of protein with zero carbohydrates — they're 100% baked cheese. The texture is remarkably close to crackers, making them the most natural like-for-like upgrade.",
+    "protein_grams": 12,
+    "why": "Pure cheese baked until crunchy—zero carb, high protein."
+  },
+  {
+    "id": 30, "category": "Late Night", "craving": "Toast",
+    "swap": "Rice Cake",
+    "swap_explanation": "A rice cake is a lighter, lower-carb alternative to toast that still gives you the satisfying crunch of something to eat before bed. Top it the same way — the upgrade is invisible.",
+    "protein_boost": "Nut Butter & Hemp Seeds",
+    "boost_explanation": "One tablespoon of nut butter (15g) plus one tablespoon of hemp seeds (10g) provides 8g of complete plant protein. Hemp seeds contain all essential amino acids — one of the most complete plant-based combinations available.",
+    "protein_grams": 8,
+    "why": "Hemp seeds are a tiny 'protein bomb' you can sprinkle on anything."
+  }
+]

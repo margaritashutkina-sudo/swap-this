@@ -1,65 +1,133 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useState, useMemo } from "react";
+import { Apple, Zap } from "lucide-react";
+import data from "@/data.json";
+import AppShell from "@/components/AppShell";
+import StatusBar from "@/components/StatusBar";
+import ProteinRing from "@/components/ProteinRing";
+import SearchBar from "@/components/SearchBar";
+import QuickTags from "@/components/QuickTags";
+import ProteinRescueCard from "@/components/ProteinRescueCard";
+import SwapResultCard, { SwapItem } from "@/components/SwapResultCard";
+import BottomNav from "@/components/BottomNav";
+
+const RESCUE_ITEMS = [...data]
+  .sort((a, b) => b.protein_grams - a.protein_grams)
+  .slice(0, 8);
+
+export default function HomePage() {
+  const [query, setQuery] = useState("");
+  const [activeTab, setActiveTab] = useState<"home" | "swaps" | "profile">("home");
+
+  // Search only matches the craving field — what the user is hungry for
+  const results: SwapItem[] = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return [];
+    return (data as SwapItem[]).filter((item) =>
+      item.craving.toLowerCase().includes(q)
+    );
+  }, [query]);
+
+  const hasResults = results.length > 0;
+  const isSearching = query.trim().length > 0;
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <AppShell>
+      <StatusBar />
+
+      {/* Scrollable content */}
+      <div className="flex-1 overflow-y-auto scrollbar-hide">
+        <div className="px-5 pt-5 pb-6">
+
+          {/* Header */}
+          <div className="flex items-start justify-between mb-5">
+            <div>
+              <p className="text-[#1A3A1A] text-base mb-0.5">Hi there! 👋</p>
+              <h1 className="text-[#1A3A1A] text-[26px] font-bold leading-tight">
+                What are you<br />craving?
+              </h1>
+            </div>
+            <div className="mt-1">
+              <ProteinRing />
+            </div>
+          </div>
+
+          {/* Search bar */}
+          <div className="mb-4">
+            <SearchBar value={query} onChange={setQuery} />
+          </div>
+
+          {/* Quick tags */}
+          <div className="mb-5">
+            <p className="text-[#5C7A5C] text-xs font-semibold tracking-widest uppercase mb-2">
+              Quick Tags
+            </p>
+            <QuickTags />
+          </div>
+
+          {/* Protein Rescue — shown when not searching */}
+          {!isSearching && (
+            <div className="mb-5">
+              <div className="flex items-center gap-2 mb-3">
+                <Zap size={16} className="text-[#1B5E20] fill-[#1B5E20]" />
+                <h2 className="text-[#1A3A1A] font-bold text-base">Protein Rescue</h2>
+              </div>
+              <div className="space-y-2">
+                {RESCUE_ITEMS.map((item) => (
+                  <ProteinRescueCard
+                    key={item.id}
+                    id={item.id}
+                    proteinBoost={item.protein_boost}
+                    proteinGrams={item.protein_grams}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Search results */}
+          {isSearching && hasResults && (
+            <div className="space-y-3">
+              <p className="text-[#5C7A5C] text-xs font-semibold tracking-widest uppercase">
+                {results.length} Swap{results.length !== 1 ? "s" : ""} Found
+              </p>
+              {results.map((item) => (
+                <SwapResultCard key={item.id} item={item} />
+              ))}
+            </div>
+          )}
+
+          {/* No results */}
+          {isSearching && !hasResults && (
+            <div className="flex flex-col items-center justify-center py-12">
+              <div className="w-20 h-20 rounded-full bg-[#D8EED8] flex items-center justify-center mb-4">
+                <Apple size={40} className="text-[#1B5E20]" strokeWidth={1.5} />
+              </div>
+              <p className="text-[#5C7A5C] text-sm text-center leading-relaxed">
+                No cravings found for &ldquo;{query}&rdquo;.<br />
+                Try something like &ldquo;chips&rdquo; or &ldquo;pizza&rdquo;.
+              </p>
+            </div>
+          )}
+
+          {/* Default empty state */}
+          {!isSearching && (
+            <div className="flex flex-col items-center justify-center py-6">
+              <div className="w-20 h-20 rounded-full bg-[#D8EED8] flex items-center justify-center mb-4">
+                <Apple size={40} className="text-[#1B5E20]" strokeWidth={1.5} />
+              </div>
+              <p className="text-[#5C7A5C] text-sm text-center leading-relaxed">
+                Search for any food to find a<br />healthier swap!
+              </p>
+            </div>
+          )}
+
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </div>
+
+      {/* Bottom Navigation */}
+      <BottomNav active={activeTab} onTabChange={setActiveTab} />
+    </AppShell>
   );
 }
