@@ -380,8 +380,8 @@ export default function PortfolioSlide() {
       <div
         style={{
           position: "absolute",
-          bottom: 42,
-          left: 50,
+          bottom: 48,
+          left: 60,
           display: "flex",
           alignItems: "center",
           gap: 10,
@@ -432,21 +432,16 @@ export default function PortfolioSlide() {
       <div className="w-full max-w-6xl px-16 flex items-center gap-20">
 
         {/* LEFT — Copy */}
-        <div className="flex-1 flex flex-col gap-8">
+        <div className="flex-1 flex flex-col gap-5">
           {/* Eyebrow */}
           <div className="flex items-center gap-2">
             <div
-              style={{
-                width: 28,
-                height: 4,
-                borderRadius: 2,
-                background: "#1B5E20",
-              }}
+              style={{ width: 28, height: 3, borderRadius: 2, background: "#1B5E20" }}
             />
             <p
               style={{
                 color: "#1B5E20",
-                fontSize: 11,
+                fontSize: 10,
                 fontWeight: 700,
                 letterSpacing: "0.18em",
                 textTransform: "uppercase",
@@ -460,7 +455,7 @@ export default function PortfolioSlide() {
           <h1
             style={{
               color: "#1A3A1A",
-              fontSize: 52,
+              fontSize: 44,
               fontWeight: 800,
               lineHeight: 1.1,
               letterSpacing: "-0.02em",
@@ -471,54 +466,40 @@ export default function PortfolioSlide() {
             <br />vs. Goals
           </h1>
 
-          {/* Description */}
-          <p
-            style={{
-              color: "#5C7A5C",
-              fontSize: 17,
-              lineHeight: 1.7,
-              maxWidth: 420,
-            }}
-          >
-            Most nutrition apps guilt-trip you. I wanted one that{" "}
-            <em style={{ color: "#1A3A1A", fontStyle: "normal", fontWeight: 600 }}>
-              meets you at the craving
-            </em>{" "}
-            and offers a smarter path — a real food swap and a protein boost
-            your body will actually thank you for.
-          </p>
-
-          {/* Core Insight */}
-          <div
-            style={{
-              borderLeft: "3px solid #1B5E20",
-              paddingLeft: 16,
-              maxWidth: 400,
-            }}
-          >
-            <p
-              style={{
-                color: "#1B5E20",
-                fontSize: 10,
-                fontWeight: 700,
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                marginBottom: 6,
-              }}
-            >
-              The Core Insight
-            </p>
-            <p
-              style={{
-                color: "#5C7A5C",
-                fontSize: 14,
-                lineHeight: 1.65,
-                fontStyle: "italic",
-              }}
-            >
-              Dieting fails because of restriction. This app succeeds by
-              offering smarter alternatives without the guilt.
-            </p>
+          {/* Research sections */}
+          <div className="flex flex-col gap-4">
+            {[
+              {
+                label: "Market Gap",
+                text: 'After analyzing top health apps, I discovered a lack of craving-focused tools. Most apps focus on restriction; none offer a direct "Swap" mechanism for emotional eating.',
+              },
+              {
+                label: "Goal",
+                text: "To build a mobile-first tool that converts high-calorie cravings into high-protein wins in under 3 seconds.",
+              },
+              {
+                label: "The Result",
+                text: "Successfully mapped 40+ common cravings to high-protein alternatives with 100% custom-coded interactive UI.",
+              },
+            ].map(({ label, text }) => (
+              <div key={label} style={{ borderLeft: "2px solid #C8E6C9", paddingLeft: 14 }}>
+                <p
+                  style={{
+                    color: "#1B5E20",
+                    fontSize: 9,
+                    fontWeight: 700,
+                    letterSpacing: "0.15em",
+                    textTransform: "uppercase",
+                    marginBottom: 4,
+                  }}
+                >
+                  {label}
+                </p>
+                <p style={{ color: "#5C7A5C", fontSize: 13, lineHeight: 1.65 }}>
+                  {text}
+                </p>
+              </div>
+            ))}
           </div>
 
           {/* Stats row */}
