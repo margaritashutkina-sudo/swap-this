@@ -191,7 +191,8 @@ function ProteinBoostScreen({ flipped = false }: { flipped?: boolean }) {
 
         {/* Comparison cards */}
         <div className="flex gap-2">
-          <div style={{ flex: 1, background: "#fff", borderRadius: 16, overflow: "hidden" }}>
+          {/* LEFT card — Your Craving */}
+          <div style={{ flex: 1, background: "#fff", borderRadius: 16, overflow: "hidden", display: "flex", flexDirection: "column" }}>
             <div
               style={{
                 height: 60,
@@ -200,13 +201,15 @@ function ProteinBoostScreen({ flipped = false }: { flipped?: boolean }) {
                 alignItems: "center",
                 justifyContent: "center",
                 fontSize: 24,
+                flexShrink: 0,
               }}
             >
               🍕
             </div>
-            <div style={{ padding: "6px 8px" }}>
+            <div style={{ padding: "6px 8px", display: "flex", flexDirection: "column", flex: 1 }}>
               <p style={{ color: "#9CB99C", fontSize: 6, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em" }}>Your Craving</p>
               <p style={{ color: "#1A3A1A", fontSize: 8, fontWeight: 700, marginTop: 1 }}>Pizza</p>
+              <div style={{ flex: 1 }} />
               <span
                 style={{
                   display: "inline-flex",
@@ -218,7 +221,7 @@ function ProteinBoostScreen({ flipped = false }: { flipped?: boolean }) {
                   fontWeight: 700,
                   borderRadius: 999,
                   padding: "1px 4px",
-                  marginTop: 3,
+                  alignSelf: "flex-start",
                 }}
               >
                 <AlertTriangle size={6} />
@@ -227,6 +230,7 @@ function ProteinBoostScreen({ flipped = false }: { flipped?: boolean }) {
             </div>
           </div>
 
+          {/* RIGHT card — Smart Swap */}
           <div
             style={{
               flex: 1,
@@ -234,6 +238,8 @@ function ProteinBoostScreen({ flipped = false }: { flipped?: boolean }) {
               borderRadius: 16,
               overflow: "hidden",
               outline: "2px solid #1B5E20",
+              display: "flex",
+              flexDirection: "column",
             }}
           >
             <div
@@ -244,13 +250,15 @@ function ProteinBoostScreen({ flipped = false }: { flipped?: boolean }) {
                 alignItems: "center",
                 justifyContent: "center",
                 fontSize: 24,
+                flexShrink: 0,
               }}
             >
               🫓
             </div>
-            <div style={{ padding: "6px 8px" }}>
+            <div style={{ padding: "6px 8px", display: "flex", flexDirection: "column", flex: 1 }}>
               <p style={{ color: "#1B5E20", fontSize: 6, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em" }}>Smart Swap</p>
               <p style={{ color: "#1A3A1A", fontSize: 8, fontWeight: 700, marginTop: 1 }}>Ezekiel toast + cottage cheese</p>
+              <div style={{ flex: 1 }} />
               <span
                 style={{
                   display: "inline-flex",
@@ -262,7 +270,7 @@ function ProteinBoostScreen({ flipped = false }: { flipped?: boolean }) {
                   fontWeight: 700,
                   borderRadius: 999,
                   padding: "1px 4px",
-                  marginTop: 3,
+                  alignSelf: "flex-start",
                 }}
               >
                 <CheckCircle2 size={6} />
@@ -566,7 +574,7 @@ export default function PortfolioSlide() {
             style={{
               position: "absolute",
               top: 252,
-              left: -130,
+              left: -160,
               zIndex: 10,
               display: "flex",
               flexDirection: "column",
@@ -582,37 +590,37 @@ export default function PortfolioSlide() {
                 fontWeight: 700,
                 letterSpacing: "0.16em",
                 textTransform: "uppercase",
-                opacity: 0.75,
+                opacity: 0.72,
                 lineHeight: 1.4,
                 textAlign: "right",
               }}
             >
               Interactive<br />3D Flip UI
             </p>
-            {/* Minimal clean SVG arrow */}
+            {/* Clean quadratic-bezier arc */}
             <svg
-              width="108"
-              height="36"
-              viewBox="0 0 108 36"
+              width="116"
+              height="34"
+              viewBox="0 0 116 34"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
             >
               <path
-                d="M6 28 C30 28, 72 10, 98 14"
+                d="M4 30 Q58 0 108 14"
                 stroke="#1B5E20"
                 strokeWidth="1"
                 strokeLinecap="round"
                 fill="none"
-                opacity="0.55"
+                opacity="0.5"
               />
               <path
-                d="M92 8 L98 14 L91 18"
+                d="M101 8 L108 14 L100 18"
                 stroke="#1B5E20"
                 strokeWidth="1"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 fill="none"
-                opacity="0.55"
+                opacity="0.5"
               />
             </svg>
           </div>
