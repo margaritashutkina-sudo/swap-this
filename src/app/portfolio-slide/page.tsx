@@ -206,10 +206,9 @@ function ProteinBoostScreen({ flipped = false }: { flipped?: boolean }) {
             >
               🍕
             </div>
-            <div style={{ padding: "6px 8px", display: "flex", flexDirection: "column", flex: 1 }}>
+            <div style={{ padding: "6px 8px 7px", display: "flex", flexDirection: "column", flex: 1 }}>
               <p style={{ color: "#9CB99C", fontSize: 6, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em" }}>Your Craving</p>
               <p style={{ color: "#1A3A1A", fontSize: 8, fontWeight: 700, marginTop: 1 }}>Pizza</p>
-              <div style={{ flex: 1 }} />
               <span
                 style={{
                   display: "inline-flex",
@@ -222,6 +221,7 @@ function ProteinBoostScreen({ flipped = false }: { flipped?: boolean }) {
                   borderRadius: 999,
                   padding: "1px 4px",
                   alignSelf: "flex-start",
+                  marginTop: "auto",
                 }}
               >
                 <AlertTriangle size={6} />
@@ -255,10 +255,9 @@ function ProteinBoostScreen({ flipped = false }: { flipped?: boolean }) {
             >
               🫓
             </div>
-            <div style={{ padding: "6px 8px", display: "flex", flexDirection: "column", flex: 1 }}>
+            <div style={{ padding: "6px 8px 7px", display: "flex", flexDirection: "column", flex: 1 }}>
               <p style={{ color: "#1B5E20", fontSize: 6, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em" }}>Smart Swap</p>
               <p style={{ color: "#1A3A1A", fontSize: 8, fontWeight: 700, marginTop: 1 }}>Ezekiel toast + cottage cheese</p>
-              <div style={{ flex: 1 }} />
               <span
                 style={{
                   display: "inline-flex",
@@ -271,6 +270,7 @@ function ProteinBoostScreen({ flipped = false }: { flipped?: boolean }) {
                   borderRadius: 999,
                   padding: "1px 4px",
                   alignSelf: "flex-start",
+                  marginTop: "auto",
                 }}
               >
                 <CheckCircle2 size={6} />
@@ -388,8 +388,8 @@ export default function PortfolioSlide() {
       <div
         style={{
           position: "absolute",
-          bottom: 48,
-          left: 60,
+          bottom: 52,
+          left: 72,
           display: "flex",
           alignItems: "center",
           gap: 10,
@@ -569,17 +569,17 @@ export default function PortfolioSlide() {
           className="relative flex-shrink-0"
           style={{ width: 340, height: 460 }}
         >
-          {/* Annotation: label + minimal arrow pointing to flip card */}
+          {/* Annotation: sits ABOVE the phones, points downward to flip card */}
           <div
             style={{
               position: "absolute",
-              top: 252,
-              left: -160,
+              top: -54,
+              right: 4,
               zIndex: 10,
               display: "flex",
               flexDirection: "column",
               alignItems: "flex-end",
-              gap: 6,
+              gap: 4,
               pointerEvents: "none",
             }}
           >
@@ -590,23 +590,24 @@ export default function PortfolioSlide() {
                 fontWeight: 700,
                 letterSpacing: "0.16em",
                 textTransform: "uppercase",
-                opacity: 0.72,
-                lineHeight: 1.4,
+                opacity: 0.7,
+                lineHeight: 1.35,
                 textAlign: "right",
               }}
             >
-              Interactive<br />3D Flip UI
+              Interactive 3D Flip UI
             </p>
-            {/* Clean quadratic-bezier arc */}
+            {/* Arrow curving downward toward the flip card */}
             <svg
-              width="116"
-              height="34"
-              viewBox="0 0 116 34"
+              width="32"
+              height="52"
+              viewBox="0 0 32 52"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
+              style={{ alignSelf: "flex-end", marginRight: 8 }}
             >
               <path
-                d="M4 30 Q58 0 108 14"
+                d="M22 4 Q26 26 14 48"
                 stroke="#1B5E20"
                 strokeWidth="1"
                 strokeLinecap="round"
@@ -614,7 +615,7 @@ export default function PortfolioSlide() {
                 opacity="0.5"
               />
               <path
-                d="M101 8 L108 14 L100 18"
+                d="M8 42 L14 48 L20 43"
                 stroke="#1B5E20"
                 strokeWidth="1"
                 strokeLinecap="round"
