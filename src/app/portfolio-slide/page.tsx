@@ -365,6 +365,54 @@ function ProteinBoostScreen({ flipped = false }: { flipped?: boolean }) {
   );
 }
 
+/* ─── Demo button shared styles ─────────────────────────────────── */
+function DemoButton({ running, onClick }: { running: boolean; onClick: () => void }) {
+  return (
+    <button
+      onClick={onClick}
+      disabled={running}
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: 7,
+        background: running ? "#5C7A5C" : "#1B5E20",
+        color: "#fff",
+        border: "none",
+        borderRadius: 999,
+        padding: "10px 20px",
+        fontSize: 11,
+        fontWeight: 700,
+        letterSpacing: "0.1em",
+        textTransform: "uppercase" as const,
+        cursor: running ? "default" : "pointer",
+        transition: "background 0.3s",
+        boxShadow: "0 4px 16px rgba(27,94,32,0.28)",
+      }}
+    >
+      <Play size={11} fill="#fff" color="#fff" />
+      {running ? "Playing…" : "Watch Demo"}
+    </button>
+  );
+}
+
+/* ─── Brand badge shared ─────────────────────────────────────────── */
+function BrandBadge() {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+      <span style={{ fontSize: 20 }}>🍎</span>
+      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        <p style={{ color: "#1A3A1A", fontSize: 13, fontWeight: 700, lineHeight: 1, margin: 0 }}>
+          Swap This
+        </p>
+        <span style={{ color: "#C8E6C9", fontSize: 13, lineHeight: 1 }}>|</span>
+        <p style={{ color: "#5C7A5C", fontSize: 12, lineHeight: 1, margin: 0 }}>
+          Nutrition Portfolio
+        </p>
+      </div>
+    </div>
+  );
+}
+
 /* ─── Main Portfolio Slide ──────────────────────────────────────── */
 export default function PortfolioSlide() {
   const [demoFlipped, setDemoFlipped] = useState(false);
@@ -381,93 +429,48 @@ export default function PortfolioSlide() {
 
   return (
     <div
-      className="w-screen h-screen flex items-center justify-center overflow-hidden"
+      className="w-screen min-h-screen md:h-screen md:overflow-hidden overflow-y-auto md:flex md:items-center md:justify-center"
       style={{ background: "#F0F7F1", position: "relative" }}
     >
-      {/* Brand badge — bottom left */}
+      {/* Responsive scaling for phones on mobile */}
+      <style>{`
+        @media (max-width: 767px) {
+          .phones-outer { height: 390px !important; }
+          .phones-inner { transform: scale(0.85); transform-origin: top center; }
+          .portfolio-h1  { font-size: 28px !important; }
+          .stat-value    { font-size: 22px !important; }
+        }
+      `}</style>
+
+      {/* ── Desktop-only: absolute footer + Watch Demo ── */}
       <div
-        style={{
-          position: "absolute",
-          bottom: 52,
-          left: 72,
-          display: "flex",
-          alignItems: "center",
-          gap: 10,
-          zIndex: 20,
-        }}
+        className="hidden md:flex items-center gap-2"
+        style={{ position: "absolute", bottom: 52, left: 72, zIndex: 20 }}
       >
-        <span style={{ fontSize: 22 }}>🍎</span>
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <p style={{ color: "#1A3A1A", fontSize: 13, fontWeight: 700, lineHeight: 1 }}>
-            Swap This
-          </p>
-          <span style={{ color: "#C8E6C9", fontSize: 13, lineHeight: 1 }}>|</span>
-          <p style={{ color: "#5C7A5C", fontSize: 12, lineHeight: 1 }}>
-            Nutrition Portfolio
-          </p>
-        </div>
+        <BrandBadge />
+      </div>
+      <div className="hidden md:block" style={{ position: "absolute", bottom: 28, right: 40, zIndex: 20 }}>
+        <DemoButton running={demoRunning} onClick={runDemo} />
       </div>
 
-      {/* Watch Demo button — bottom right */}
-      <button
-        onClick={runDemo}
-        disabled={demoRunning}
-        style={{
-          position: "absolute",
-          bottom: 28,
-          right: 40,
-          zIndex: 20,
-          display: "flex",
-          alignItems: "center",
-          gap: 7,
-          background: demoRunning ? "#5C7A5C" : "#1B5E20",
-          color: "#fff",
-          border: "none",
-          borderRadius: 999,
-          padding: "9px 18px",
-          fontSize: 11,
-          fontWeight: 700,
-          letterSpacing: "0.1em",
-          textTransform: "uppercase",
-          cursor: demoRunning ? "default" : "pointer",
-          transition: "background 0.3s",
-          boxShadow: "0 4px 16px rgba(27,94,32,0.28)",
-        }}
-      >
-        <Play size={11} fill="#fff" color="#fff" />
-        {demoRunning ? "Playing…" : "Watch Demo"}
-      </button>
-      <div className="w-full max-w-6xl px-16 flex items-center gap-20">
+      {/* ── Main content ── */}
+      <div className="w-full max-w-6xl px-6 md:px-16 py-12 md:py-0 flex flex-col md:flex-row md:items-center gap-10 md:gap-20">
 
         {/* LEFT — Copy */}
         <div className="flex-1 flex flex-col gap-5">
+
           {/* Eyebrow */}
           <div className="flex items-center gap-2">
-            <div
-              style={{ width: 28, height: 3, borderRadius: 2, background: "#1B5E20" }}
-            />
-            <p
-              style={{
-                color: "#1B5E20",
-                fontSize: 10,
-                fontWeight: 700,
-                letterSpacing: "0.18em",
-                textTransform: "uppercase",
-              }}
-            >
+            <div style={{ width: 28, height: 3, borderRadius: 2, background: "#1B5E20" }} />
+            <p style={{ color: "#1B5E20", fontSize: 10, fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase" }}>
               Case Study · Swap This
             </p>
           </div>
 
           {/* Title */}
           <h1
-            style={{
-              color: "#1A3A1A",
-              fontSize: 44,
-              fontWeight: 800,
-              lineHeight: 1.1,
-              letterSpacing: "-0.02em",
-            }}
+            className="portfolio-h1"
+            style={{ color: "#1A3A1A", fontSize: 44, fontWeight: 800, lineHeight: 1.1, letterSpacing: "-0.02em" }}
           >
             The Problem:<br />
             <span style={{ color: "#1B5E20" }}>Cravings</span>
@@ -491,21 +494,10 @@ export default function PortfolioSlide() {
               },
             ].map(({ label, text }) => (
               <div key={label} style={{ borderLeft: "2px solid #C8E6C9", paddingLeft: 14 }}>
-                <p
-                  style={{
-                    color: "#1B5E20",
-                    fontSize: 9,
-                    fontWeight: 700,
-                    letterSpacing: "0.15em",
-                    textTransform: "uppercase",
-                    marginBottom: 4,
-                  }}
-                >
+                <p style={{ color: "#1B5E20", fontSize: 9, fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: 4 }}>
                   {label}
                 </p>
-                <p style={{ color: "#5C7A5C", fontSize: 13, lineHeight: 1.65 }}>
-                  {text}
-                </p>
+                <p style={{ color: "#5C7A5C", fontSize: 13, lineHeight: 1.65 }}>{text}</p>
               </div>
             ))}
           </div>
@@ -514,29 +506,14 @@ export default function PortfolioSlide() {
           <div className="flex gap-8">
             {[
               { value: "40+", label: "Food Swaps" },
-              { value: "3", label: "Core Screens" },
-              { value: "100%", label: "CSS Frames" },
+              { value: "3",   label: "Core Screens" },
+              { value: "100%",label: "CSS Frames" },
             ].map(({ value, label }) => (
               <div key={label} className="flex flex-col gap-0.5">
-                <p
-                  style={{
-                    color: "#1B5E20",
-                    fontSize: 30,
-                    fontWeight: 800,
-                    lineHeight: 1,
-                  }}
-                >
+                <p className="stat-value" style={{ color: "#1B5E20", fontSize: 30, fontWeight: 800, lineHeight: 1 }}>
                   {value}
                 </p>
-                <p
-                  style={{
-                    color: "#5C7A5C",
-                    fontSize: 11,
-                    fontWeight: 600,
-                    textTransform: "uppercase",
-                    letterSpacing: "0.12em",
-                  }}
-                >
+                <p style={{ color: "#5C7A5C", fontSize: 11, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.12em" }}>
                   {label}
                 </p>
               </div>
@@ -548,15 +525,7 @@ export default function PortfolioSlide() {
             {["Next.js", "Tailwind CSS", "TypeScript", "Mobile-first"].map((tag) => (
               <span
                 key={tag}
-                style={{
-                  background: "#fff",
-                  border: "1px solid #C8E6C9",
-                  color: "#1A3A1A",
-                  fontSize: 11,
-                  fontWeight: 600,
-                  borderRadius: 999,
-                  padding: "4px 12px",
-                }}
+                style={{ background: "#fff", border: "1px solid #C8E6C9", color: "#1A3A1A", fontSize: 11, fontWeight: 600, borderRadius: 999, padding: "4px 12px" }}
               >
                 {tag}
               </span>
@@ -565,100 +534,70 @@ export default function PortfolioSlide() {
         </div>
 
         {/* RIGHT — Overlapping iPhone frames */}
-        <div
-          className="relative flex-shrink-0"
-          style={{ width: 340, height: 460 }}
-        >
-          {/* Annotation: sits ABOVE the phones, points downward to flip card */}
-          <div
-            style={{
-              position: "absolute",
-              top: -54,
-              right: 4,
-              zIndex: 10,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "flex-end",
-              gap: 4,
-              pointerEvents: "none",
-            }}
-          >
-            <p
+        {/* phones-outer controls layout height; phones-inner gets scaled on mobile */}
+        <div className="phones-outer relative flex-shrink-0 mx-auto md:mx-0" style={{ width: 340, height: 460 }}>
+          <div className="phones-inner" style={{ width: 340, height: 460 }}>
+
+            {/* Annotation: desktop only */}
+            <div
+              className="hidden md:flex"
               style={{
-                color: "#1B5E20",
-                fontSize: 9,
-                fontWeight: 700,
-                letterSpacing: "0.16em",
-                textTransform: "uppercase",
-                opacity: 0.7,
-                lineHeight: 1.35,
-                textAlign: "right",
+                position: "absolute",
+                top: -54,
+                right: 4,
+                zIndex: 10,
+                flexDirection: "column",
+                alignItems: "flex-end",
+                gap: 4,
+                pointerEvents: "none",
               }}
             >
-              Interactive 3D Flip UI
-            </p>
-            {/* Arrow curving downward toward the flip card */}
-            <svg
-              width="32"
-              height="52"
-              viewBox="0 0 32 52"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              style={{ alignSelf: "flex-end", marginRight: 8 }}
-            >
-              <path
-                d="M22 4 Q26 26 14 48"
-                stroke="#1B5E20"
-                strokeWidth="1"
-                strokeLinecap="round"
-                fill="none"
-                opacity="0.5"
-              />
-              <path
-                d="M8 42 L14 48 L20 43"
-                stroke="#1B5E20"
-                strokeWidth="1"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                fill="none"
-                opacity="0.5"
-              />
-            </svg>
-          </div>
-          {/* Back frame — Search Screen — shifted left & down */}
-          <div
-            style={{
-              position: "absolute",
-              top: 40,
-              left: 0,
-              transform: "rotate(-4deg)",
-              filter: "drop-shadow(0 24px 48px rgba(27,94,32,0.15))",
-              zIndex: 1,
-            }}
-          >
-            <IPhoneFrame>
-              <SearchScreen />
-            </IPhoneFrame>
-          </div>
+              <p style={{ color: "#1B5E20", fontSize: 9, fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", opacity: 0.7, lineHeight: 1.35, textAlign: "right" }}>
+                Interactive 3D Flip UI
+              </p>
+              <svg width="32" height="52" viewBox="0 0 32 52" fill="none" style={{ alignSelf: "flex-end", marginRight: 8 }}>
+                <path d="M22 4 Q26 26 14 48" stroke="#1B5E20" strokeWidth="1" strokeLinecap="round" fill="none" opacity="0.5" />
+                <path d="M8 42 L14 48 L20 43" stroke="#1B5E20" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" fill="none" opacity="0.5" />
+              </svg>
+            </div>
 
-          {/* Front frame — Protein Boost Screen — shifted right & up */}
-          <div
-            style={{
-              position: "absolute",
-              top: 0,
-              right: 0,
-              transform: "rotate(3deg)",
-              filter: "drop-shadow(0 32px 64px rgba(27,94,32,0.22))",
-              zIndex: 2,
-            }}
-          >
-            <IPhoneFrame>
-              <ProteinBoostScreen flipped={demoFlipped} />
-            </IPhoneFrame>
+            {/* Back frame — Search Screen */}
+            <div
+              style={{
+                position: "absolute", top: 40, left: 0,
+                transform: "rotate(-4deg)",
+                filter: "drop-shadow(0 24px 48px rgba(27,94,32,0.15))",
+                zIndex: 1,
+              }}
+            >
+              <IPhoneFrame><SearchScreen /></IPhoneFrame>
+            </div>
+
+            {/* Front frame — Protein Boost Screen */}
+            <div
+              style={{
+                position: "absolute", top: 0, right: 0,
+                transform: "rotate(3deg)",
+                filter: "drop-shadow(0 32px 64px rgba(27,94,32,0.22))",
+                zIndex: 2,
+              }}
+            >
+              <IPhoneFrame><ProteinBoostScreen flipped={demoFlipped} /></IPhoneFrame>
+            </div>
+
           </div>
         </div>
 
       </div>
+
+      {/* ── Mobile-only: bottom bar with Watch Demo + brand ── */}
+      <div
+        className="md:hidden flex flex-col items-center gap-5 px-6 pb-12 pt-2"
+      >
+        <DemoButton running={demoRunning} onClick={runDemo} />
+        <BrandBadge />
+      </div>
+
     </div>
   );
 }
